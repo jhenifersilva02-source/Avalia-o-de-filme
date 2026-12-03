@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeekSocial | Sua comunidade geek</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎮 GeekSocial</h1>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#explorar">Explorar</a>
+        <a href="#listas">Minhas listas</a>
+        <a href="#perfil">Perfil</a>
+    </nav>
+    <button onclick="logout()">Sair</button>
+</header>
+
+<main>
+    <section id="login" class="login">
+        <h2>Bem-vindo ao GeekSocial!</h2>
+        <p>Entre na comunidade de quem ama cultura geek.</p>
+        <input id="username" placeholder="Digite seu nome">
+        <button onclick="login()">Entrar</button>
+    </section>
+
+    <div id="app" style="display:none">
+
+        <section class="welcome">
+            <h2>Olá, <span id="userDisplay"></span>! 👋</h2>
+            <p>Compartilhe suas experiências com filmes,
+            jogos e livros.</p>
+        </section>
+
+        <section id="inicio" class="composer">
+            <h2>Nova publicação</h2>
+            <select id="category">
+                <option>Filme</option>
+                <option>Jogo</option>
+                <option>Livro</option>
+            </select>
+
+            <input id="title" placeholder="Nome do filme, jogo ou livro">
+
+            <textarea id="content"
+            placeholder="O que você achou?"></textarea>
+
+            <label>Nota de 0 a 10:</label>
+            <input id="rating" type="number" min="0" max="10" value="10">
+
+            <button onclick="publish()">Publicar avaliação</button>
+        </section>
+
+        <section id="explorar">
+            <h2>🔎 Explorar filmes</h2>
+            <input id="searchMovie"
+            placeholder="Pesquisar filme...">
+            <button onclick="searchMovies()">Pesquisar</button>
+            <div id="movieResults" class="movie-grid"></div>
+        </section>
+
+        <section id="listas">
+            <h2>⭐ Minha lista de favoritos</h2>
+            <input id="favoriteName"
+            placeholder="Nome do filme, jogo ou livro">
+            <button onclick="addFavorite()">Adicionar</button>
+            <ul id="favorites"></ul>
+        </section>
+
+        <section id="perfil">
+            <h2>👤 Meu perfil</h2>
+            <p id="profileName"></p>
+            <p id="postCount"></p>
+            <p id="followers">Seguidores: 0</p>
+        </section>
+
+        <section class="feed">
+            <h2>📰 Feed da comunidade</h2>
+            <div id="posts"></div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <p>GeekSocial © 2026 - Feito para fãs de cultura geek ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
